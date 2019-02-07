@@ -5,6 +5,30 @@ Welcome to SDN POX Firewall wiki!
 Implementation of stateful firewall using POX controller
 
 # 2. Topology
+```
+Nous avons  crée trois sous réseaux :
+2.1 Le premier : 192.168.1.0 /24 
+   Ce dernier est compose de :
+*    1- PC portable (PC1) adresse 192.168.1.2/	24
+*    2- PC  POSSTE (PC2) adresse 192.168.1.3/	24, port : eth2 /
+*    3- Un switch (SW1) adress 192.168.1.1/24 ; port :1
+      ip interface int_1 address 192.168.1.1
+      ip interface int_1 vlan 1
+      show ip interface
+
+2.1 Le deuxième  est compose de :
+*    1- PC portable (PC3) adresse 192.168.10.3 /24
+*    2- PC  POSSTE (PC2) adresse 192.168.10.2/24, port : eth2 /
+*    3- Un switch (SW2) adress 192.168.10.1/24 ; port :3  
+      ip interface int_2 address 192.168.10.1
+      ip interface int_2 vlan 1
+      show ip interface
+
+2.3 Le troisième  est compose de :
+*    1- PC portable (PC3) adresse 192.168.20.1/24
+*    2- PC  POSSTE (PC4) adresse 192.168.20.3/24, port : eth2 /
+*    3- Un switch (SW3) adress 192.168.20.2/24 ; port :3  
+```
 # 3. Instructions
 ## 3.1 Download codes
 ```
