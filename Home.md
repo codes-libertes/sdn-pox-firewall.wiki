@@ -1,4 +1,4 @@
-Welcome to the sdn-pox-firewall wiki!
+Welcome to SDN POX Firewall wiki!
 
 
 # 1. Purpose
