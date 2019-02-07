@@ -56,6 +56,18 @@ h2> iperf -s -p 5001 -i 1
 h1> iperf -c 10.0.0.2 -u -t 100
 h2> iperf -s -u -i 1
 ```
+
+## 4.3 Test ARP
+```
+h1> arp -a
+h1> arp -n
+h1> arp -d 10.0.0.2
+h1> arp -n
+h2> arp -a
+h2> arp -n
+h2> arp -d 10.0.0.2
+h2> arp -n
+```
 # Tips
 ## How to kill a process
 ```
