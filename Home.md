@@ -5,6 +5,7 @@ Welcome to SDN POX Firewall wiki!
 Implementation of stateful firewall using POX controller
 
 # 2. Topology
+![](https://github.com/codes-libertes/sdn-pox-firewall/blob/master/topology.jpeg)
 ```
 Nous avons  crée trois sous réseaux :
 2.1 Le premier : 192.168.1.0 /24 
