@@ -17,7 +17,7 @@ Nous avons  crée trois sous réseaux :
       ip interface int_1 vlan 1
       show ip interface
 
-2.1 Le deuxième  est compose de :
+2.2 Le deuxième  est compose de :
 *    1- PC portable (PC3) adresse 192.168.10.3 /24
 *    2- PC  POSSTE (PC2) adresse 192.168.10.2/24, port : eth2 /
 *    3- Un switch (SW2) adress 192.168.10.1/24 ; port :3  
@@ -30,6 +30,16 @@ Nous avons  crée trois sous réseaux :
 *    2- PC  POSSTE (PC4) adresse 192.168.20.3/24, port : eth2 /
 *    3- Un switch (SW3) adress 192.168.20.2/24 ; port :3  
 ```
+```
+* Associate Port to Vlan
+    vlan x port default 1/2
+    interfaces 1/2 admin up
+* Create Interface
+    ip interface int_x address 192.168.10.5/24
+* Associate Interface to Vlan
+    ip interface int_x vlan x
+```
+
 # 3. Instructions
 ## 3.1 Download codes
 ```
