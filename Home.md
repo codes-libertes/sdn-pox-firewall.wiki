@@ -94,7 +94,8 @@ h2> arp -d 10.0.0.2
 h2> arp -n
 ```
 
-# 5. Open vSwith
+# 5. Open vSwitch
+## 5.1 Download,install Open vSwitch
 ```
 su
 tar -xzvf openvswitch-2.10.1.tar.gz 
@@ -102,6 +103,11 @@ cd openvswitch-2.10.1
 ./configure --with-linux=/lib/modules/4.9.0-8-amd64/build  (attention !!! changeable)
 make 
 make install
+make modules_install
+```
+## 5.2 Verify the kernel-module-lists 
+```
+lsmod | grep openvswitch
 ```
 # Tips
 ## How to kill a process
