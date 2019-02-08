@@ -109,6 +109,12 @@ make modules_install
 ```
 lsmod | grep openvswitch
 ```
+## 5.3 Test Open vSwitch
+```
+export PATH=$PATH:/usr/local/share/openvswitch/scripts
+ovs-ctl --system-id=1 start
+```
+
 # Tips
 ## How to kill a process
 ```
