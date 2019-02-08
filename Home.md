@@ -93,9 +93,26 @@ h2> arp -n
 h2> arp -d 10.0.0.2
 h2> arp -n
 ```
+
+# 5. Open vSwith
+```
+su
+tar -xzvf openvswitch-2.10.1.tar.gz 
+cd openvswitch-2.10.1
+./configure --with-linux=/lib/modules/4.9.0-8-amd64/build  (attention !!! changeable)
+make 
+make install
+```
 # Tips
 ## How to kill a process
 ```
 sudo ps -aux | grep pox
 -----xxx  1.9  0.5 265612 20608 pts/2    Sl+  22:39   0:00 python2.7 -u ./pox.py fw --configuration=./firewall.config
 sudo kill -9 xxx
+```
+
+# Sites
+```
+http://docs.openvswitch.org/en/latest/intro/install/general/
+http://www.openvswitch.org/download/
+```
