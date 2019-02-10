@@ -94,14 +94,11 @@ h2> iperf -s -u -i 1
 
 ## 4.3 Test ARP
 ```
-h1> arp -a
-h1> arp -n
-h1> arp -d 10.0.0.2
-h1> arp -n
-h2> arp -a
+h1> sudo arp-scan --interface=h1-eth0 10.0.0.2/24
+h1> ping 10.0.0.2
 h2> arp -n
 h2> arp -d 10.0.0.2
-h2> arp -n
+
 ```
 
 # 5. Open vSwitch
