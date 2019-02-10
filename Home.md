@@ -83,7 +83,7 @@ chmod 777 stateful_firewall_debug.py
 
 ## 4.1 Test TCP 
 ```
-h1> iperf -c 10.0.0.2 -p 5001 -t 100
+h1> iperf -c 10.0.0.2 -p 5001 -n 1 -l 32K
 h2> iperf -s -p 5001 -i 1
 ```
 ## 4.2 Test UDP
