@@ -77,7 +77,7 @@ mininet> sh ovs-ofctl del-flows s1
 ```
 cd pox/
 chmod 777 stateful_firewall_debug.py 
-./pox.py stateful_firewall_debug --config_l4=./l4.fw.rules.config --config_l2=./l2.fw.rules.config
+./pox.py stateful_firewall_debug --config_l4=./l4.fw.rules.config --config_l3=./l3.fw.rules.config --config_l2=./l2.fw.rules.config
 ```
 # 4. Test
 
