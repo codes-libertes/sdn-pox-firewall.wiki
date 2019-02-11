@@ -51,7 +51,7 @@ sudo mininet/util/install.sh -a
 sudo mn -c
 sudo mn --test pingall
 
-sudo /usr/local/share/openvswitch/scripts/ovs-ctl start
+sudo /usr/local/share/openvswitch/scripts/ovs-ctl --system-id=1 start
 
 git clone https://github.com/codes-libertes/sdn-pox-firewall.git
 
