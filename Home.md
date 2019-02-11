@@ -122,9 +122,10 @@ h2> arp -d 10.0.0.2
 h1> nmap -sS 10.0.0.2
 
 # 5. Open vSwitch
-## 5.1 Download,install Open vSwitch
+## 5.1 Download,install Open vSwitch (http://www.openvswitch.org)
 ```
 su
+apt-get install libssl-dev
 tar -xzvf openvswitch-2.10.1.tar.gz 
 cd openvswitch-2.10.1
 ./configure --with-linux=/lib/modules/4.9.0-8-amd64/build  (attention !!! changeable)
