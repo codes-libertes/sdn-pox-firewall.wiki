@@ -145,9 +145,17 @@ ovs-ctl --system-id=1 start
 ## 5.4 Configure OVS
 ```
 ovs-vsctl add-br br0
+vs-vsctl add-port br0 eth0
+vs-vsctl add-port br0 eth1
 
-``` 
+ip addr flush dev eth0
+ip addr add 192.168.128.5/24 dev br0
+ip link set br0 up
 
+ip addr flush dev eth1
+ip addr add 192.168.128.5/24 dev br0
+ip link set br0 up
+```
 # Tips
 ## How to kill a process
 ```
