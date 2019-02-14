@@ -142,6 +142,11 @@ lsmod | grep openvswitch
 export PATH=$PATH:/usr/local/share/openvswitch/scripts
 ovs-ctl --system-id=1 start
 ```
+## 5.4 Configure OVS
+```
+ovs-vsctl add-br br0
+
+``` 
 
 # Tips
 ## How to kill a process
