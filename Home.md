@@ -6,50 +6,24 @@ Implementation of stateful firewall using POX controller
 
 # 2. Topology
 ![](https://github.com/codes-libertes/sdn-pox-firewall/blob/master/topology.jpeg)
-```
-Nous avons  crée trois sous réseaux :
-2.1 Le premier : 192.168.1.0 /24 
-   Ce dernier est compose de :
-*    1- PC portable (PC1) adresse 192.168.1.2/	24
-*    2- PC  POSSTE (PC2) adresse 192.168.1.3/	24, port : eth2 /
-*    3- Un switch (SW1) adress 192.168.1.1/24 ; port :1
-      ip interface int_1 address 192.168.1.1
-      ip interface int_1 vlan 1
-      show ip interface
-
-2.2 Le deuxième  est compose de :
-*    1- PC portable (PC3) adresse 192.168.10.3 /24
-*    2- PC  POSSTE (PC2) adresse 192.168.10.2/24, port : eth2 /
-*    3- Un switch (SW2) adress 192.168.10.1/24 ; port :3  
-      ip interface int_2 address 192.168.10.1
-      ip interface int_2 vlan 1
-      show ip interface
-
-2.3 Le troisième  est compose de :
-*    1- PC portable (PC3) adresse 192.168.20.1/24
-*    2- PC  POSSTE (PC4) adresse 192.168.20.3/24, port : eth2 /
-*    3- Un switch (SW3) adress 192.168.20.2/24 ; port :3  
-```
-```
-* Associate Port to Vlan
-    vlan x port default 1/2
-    interfaces 1/2 admin up
-* Create Interface
-    ip interface int_x address 192.168.10.5/24
-* Associate Interface to Vlan
-    ip interface int_x vlan x
-```
+## 2.1 Switch Configuration
 ```
 cisco#enable
 cisco#show vlan
 cisco#show running-config
 cisco#configure terminal
 cisco(config)#interface vlan 1
-cisco(config-if)#ip address 192.168.10.1 255.255.255.0
+cisco(config-if)#ip address 192.168.x.1 255.255.255.0
 cisco(config-if)#exit
-cisco(config)#ip default-gateway 192.168.10.254
+cisco(config)#ip default-gateway 192.168.x.1
 cisco(config)#exit
 cisco#copy running-config startup-config
+```
+## 2.2 Host Configuration
+```
+@MAC
+@MAC MODE
+@IP 192.168.x.y/24 192.168.x.1
 ```
 # 3. Instructions
 ## 3.1 Download codes
