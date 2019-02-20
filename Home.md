@@ -39,7 +39,12 @@ Nous avons  crée trois sous réseaux :
 * Associate Interface to Vlan
     ip interface int_x vlan x
 ```
+```
+cisco#enable
+cisco#show vlan
+cisco#show running-config
 
+```
 # 3. Instructions
 ## 3.1 Download codes
 ```
