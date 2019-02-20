@@ -43,7 +43,13 @@ Nous avons  crée trois sous réseaux :
 cisco#enable
 cisco#show vlan
 cisco#show running-config
-
+cisco#configure terminal
+cisco(config)#interface vlan 1
+cisco(config-if)#ip address 192.168.10.1 255.255.255.0
+cisco(config-if)#exit
+cisco(config)#ip default-gateway 192.168.10.254
+cisco(config)#exit
+cisco#copy running-config startup-config
 ```
 # 3. Instructions
 ## 3.1 Download codes
