@@ -19,6 +19,23 @@ cisco(config)#ip default-gateway 192.168.x.1
 cisco(config)#exit
 cisco#copy running-config startup-config
 ```
+```
+cisco(config)#vlan x 
+cisco(config-vlan)#name vlan_x 
+cisco(config-vlan)#exit 
+cisco(config)#interface fastEthernet 0/1 
+cisco(config-if)#switchport mode access 
+cisco(config-if)#switchport access vlan x
+cisco(config-if)#exit
+cisco(config)#interface fastEthernet 0/11 
+cisco(config-if)#switchport mode access 
+cisco(config-if)#switchport access vlan x 
+cisco(config-if)#exit
+cisco(config)#ip default-gateway 192.168.x.1
+cisco(config)#exit
+cisco#copy running-config startup-config
+ 
+```
 ## 2.2 Host Configuration
 ```
 @MAC
