@@ -41,6 +41,8 @@ cisco#copy running-config startup-config
 @MAC
 @MAC MODE
 @IP 192.168.x.y/24 192.168.x.254
+ifconfig ethx down
+ifconfig ethx up
 ```
 # 3. Instructions
 ## 3.1 Download codes
