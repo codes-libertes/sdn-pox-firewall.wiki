@@ -147,6 +147,7 @@ export PATH=$PATH:/usr/local/share/openvswitch/scripts
 ovs-ctl --system-id=1 start
 ```
 ## 5.4 Configure OVS
+https://brezular.com/2011/06/25/openvswich-vlans-trunks-l3-vlan-interface-intervlan-routing-configuration-and-testing/
 ```
 ovs-vsctl add-br br0
 ovs-vsctl add-port br0 eth1 tag=10
