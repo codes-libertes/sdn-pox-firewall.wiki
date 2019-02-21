@@ -40,7 +40,7 @@ cisco#copy running-config startup-config
 ```
 @MAC
 @MAC MODE
-@IP 192.168.x.y/24 192.168.x.1
+@IP 192.168.x.y/24 192.168.x.254
 ```
 # 3. Instructions
 ## 3.1 Download codes
