@@ -156,7 +156,14 @@ ovs-vsctl add-port br0 vlan10 tag=10 -- set interface vlan10 type=internal
 ovs-vsctl add-port br0 vlan20 tag=20 -- set interface vlan20 type=internal
 ifconfig vlan10 192.168.1.254 netmask 255.255.255.0
 ifconfig vlan20 192.168.10.254 netmask 255.255.255.0
-
+sysctl net.ipv4.ip_forward
+sysctl -w net.ipv4.ip_forward=1
+netstat -nra
+```
+## 5.4.1 Host
+```
+ifconfig eth0 192.168.10.1 netmask 255.255.255.0
+route add default gw 192.168.10.254
 ```
 # Tips
 ## How to kill a process
