@@ -12,12 +12,12 @@ cisco#enable
 cisco#show vlan
 cisco#show running-config
 cisco#configure terminal
-cisco(config)#interface vlan 1
-cisco(config-if)#ip address 192.168.x.1 255.255.255.0
-cisco(config-if)#exit
-cisco(config)#ip default-gateway 192.168.x.1
+cisco(config)#ip default-gateway 192.168.x.254
 cisco(config)#exit
 cisco#copy running-config startup-config
+```
+```
+cisco#erase startup-config 
 ```
 ```
 cisco(config)#vlan x 
