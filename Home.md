@@ -152,6 +152,10 @@ https://brezular.com/2011/06/25/openvswich-vlans-trunks-l3-vlan-interface-interv
 ovs-vsctl add-br br0
 ovs-vsctl add-port br0 eth1 tag=10
 ovs-vsctl add-port br0 eth2 tag=20
+ovs-vsctl add-port br0 vlan10 tag=10 -- set interface vlan10 type=internal
+ovs-vsctl add-port br0 vlan20 tag=20 -- set interface vlan20 type=internal
+ifconfig vlan10 192.168.1.254 netmask 255.255.255.0
+ifconfig vlan20 192.168.10.254 netmask 255.255.255.0
 
 ```
 # Tips
