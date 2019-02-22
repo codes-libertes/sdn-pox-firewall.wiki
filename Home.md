@@ -208,7 +208,7 @@ ovs-vsctl show
 ovs-ofctl dump-flows br0
 ovs-ofctl del-flows br0         (attention !!!)
 ovs-ofctl dump-ports br0
-
+ovs-vsctl set-controller br0 tcp:127.0.0.1:6633
 ```
 ## 5.6 OVS Namespace with vlan
 http://plasmixs.github.io/network-namespaces-ovs.html
@@ -252,6 +252,8 @@ ovs-ofctl del-flows br0
 ovs-ofctl -O openflow14 add-flow br0 "dl_vlan=100 actions=mod_vlan_vid:200,output:2"
 ovs-ofctl -O openflow14 add-flow br0 "dl_vlan=200 actions=mod_vlan_vid=100,output:1"
 ovs-ofctl dump-ports br0
+ovs-ofctl del-flows br0 
+ovs-vsctl set-controller br0 tcp:127.0.0.1:6633 (Controller will filter VLAN-PACKETs)
 
 ```
 
