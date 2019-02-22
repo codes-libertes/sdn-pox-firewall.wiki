@@ -206,6 +206,8 @@ ovs-vsctl add-port br0 vns
 ovs-vsctl add-port br0 vns2
 ovs-vsctl show
 ovs-ofctl dump-flows br0
+ovs-ofctl del-flows br0         (attention !!!)
+ovs-ofctl dump-ports br0
 
 ```
 
