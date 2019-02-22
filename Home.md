@@ -166,7 +166,7 @@ ifconfig eth0 192.168.10.1 netmask 255.255.255.0
 route add default gw 192.168.10.254
 ```
 
-## 5.5 OVS Namespace
+## 5.5 OVS Namespace without vlan
 http://plasmixs.github.io/network-namespaces-ovs.html
 ## 5.5.1 Namespace 1 (First Terminal)
 ```
@@ -198,7 +198,7 @@ sudo ip netns exec ns2 ip addr
 sudo ip netns exec ns2 ping 1.1.1.1 -c 1
 
 ```
-## 5.5.3 OVS + Controller (Third Terminal)
+## 5.5.3 OVS (Third Terminal)
 ```
 /usr/local/share/openvswitch/scripts/ovs-ctl --system-id=1 restart
 ovs-vsctl add-br br0
@@ -207,6 +207,50 @@ ovs-vsctl add-port br0 vns2
 ovs-vsctl show
 ovs-ofctl dump-flows br0
 ovs-ofctl del-flows br0         (attention !!!)
+ovs-ofctl dump-ports br0
+
+```
+## 5.6 OVS Namespace with vlan
+http://plasmixs.github.io/network-namespaces-ovs.html
+## 5.6.1 Namespace 1 (First Terminal)
+```
+sudo ip netns add ns1
+ip netns list
+sudo ip link add vns1 type veth peer name vpeerns1
+sudo ip link set vpeerns1 netns ns1
+sudo ip netns exec ns1 ip link
+sudo ip link set vns1 up
+sudo ip netns exec ns1 ip link add link vpeerns1 name vpeerns1.100 type vlan id 100
+sudo ip netns exec ns1 ip addr add 2.2.2.1/24 dev vpeerns1.100
+sudo ip netns exec ns1 ip link set vpeerns1.100 up
+sudo ip netns exec ns1 ping 2.2.2.2 -c 1
+```
+## 5.6.2 Namespace 2 (Second Terminal)
+```
+sudo ip netns add ns2
+ip netns list
+sudo ip link add vns2 type veth peer name vpeerns2
+ifconfig
+sudo ip link set vpeerns2 netns ns2
+ifconfig
+sudo ip netns exec ns2 ip link
+sudo ip link set vns2 up
+sudo ip netns exec ns2 ip link add link vpeerns2 name vpeerns2.200 type vlan id 200
+sudo ip netns exec ns2 ip addr add 2.2.2.2/24 dev vpeerns2.200
+sudo ip netns exec ns2 ip link set vpeerns2.200 up
+sudo ip netns exec ns2 ip addr
+
+```
+## 5.6.3 OVS (Third Terminal)
+```
+/usr/local/share/openvswitch/scripts/ovs-ctl --system-id=1 restart
+ovs-vsctl add-br br0
+ovs-vsctl add-port br0 vns
+ovs-vsctl add-port br0 vns2
+ovs-vsctl show
+ovs-ofctl del-flows br0 
+ovs-ofctl -O openflow14 add-flow br0 "dl_vlan=100 actions=mod_vlan_vid:200,output:2"
+ovs-ofctl -O openflow14 add-flow br0 "dl_vlan=200 actions=mod_vlan_vid=100,output:1"
 ovs-ofctl dump-ports br0
 
 ```
