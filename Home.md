@@ -165,6 +165,50 @@ netstat -nra
 ifconfig eth0 192.168.10.1 netmask 255.255.255.0
 route add default gw 192.168.10.254
 ```
+
+## 5.5 OVS Namespace
+http://plasmixs.github.io/network-namespaces-ovs.html
+## 5.5.1 Namespace 1 (First Terminal)
+```
+sudo ip netns add ns1
+ip netns list
+sudo ip link add vns1 type veth peer name vpeerns1
+sudo ip link set vpeerns1 netns ns1
+sudo ip netns exec ns1 ip link
+sudo ip link set vns1 up
+sudo ip netns exec ns1 ip addr add 1.1.1.1/24 dev vpeerns1
+sudo ip netns exec ns1 ip link set vpeerns1 up
+sudo ip netns exec ns1 ip addr
+sudo ip netns exec ns1 ping 1.1.1.2 -c 1
+
+```
+## 5.5.2 Namespace 2 (Second Terminal)
+```
+sudo ip netns add ns2
+ip netns list
+sudo ip link add vns2 type veth peer name vpeerns2
+ifconfig
+sudo ip link set vpeerns2 netns ns2
+ifconfig
+sudo ip netns exec ns2 ip link
+sudo ip link set vns2 up
+sudo ip netns exec ns2 ip addr add 1.1.1.2/24 dev vpeerns2
+sudo ip netns exec ns2 ip link set vpeerns2 up
+sudo ip netns exec ns2 ip addr
+sudo ip netns exec ns2 ping 1.1.1.1 -c 1
+
+```
+## 5.5.3 OVS + Controller (Third Terminal)
+```
+/usr/local/share/openvswitch/scripts/ovs-ctl --system-id=1 restart
+ovs-vsctl add-br br0
+ovs-vsctl add-port br0 vns
+ovs-vsctl add-port br0 vns2
+ovs-vsctl show
+ovs-ofctl dump-flows br0
+
+```
+
 # Tips
 ## How to kill a process
 ```
