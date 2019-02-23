@@ -297,6 +297,14 @@ ovs-ofctl del-flows br0         (attention !!!)
 ovs-ofctl dump-ports br0
 ovs-vsctl set-controller br0 tcp:127.0.0.1:6633
 ```
+
+## 5.8 OVS
+```
+ovs-vsctl -- --columns=name,ofport list Interface
+ovs-ofctl add-flows br0 tables
+ovs-ofctl del-flows br0
+ovs-ofctl dump-flows br0
+```
 # Tips
 ## How to kill a process
 ```
