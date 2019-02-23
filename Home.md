@@ -257,7 +257,7 @@ ovs-vsctl set-controller br0 tcp:127.0.0.1:6633 (Controller will filter VLAN-PAC
 
 ```
 ## 5.7 OVS Namespace without vlan (different subnets)
-http://plasmixs.github.io/network-namespaces-ovs.html
+https://www.youtube.com/watch?v=TD5wmoD7XOE&list=UUEoaojfEY_6L5TWWjIn9t9Q
 ## 5.7.1 Namespace 1 (First Terminal)
 ```
 sudo ip netns add ns1
