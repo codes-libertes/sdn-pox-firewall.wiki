@@ -305,6 +305,20 @@ ovs-ofctl add-flows br0 tables
 ovs-ofctl del-flows br0
 ovs-ofctl dump-flows br0
 ```
+
+# 6.0 POX Without mininet
+```
+su
+apt-get install git
+apt-get install -y python-netaddr
+git clone https://github.com/codes-libertes/sdn-pox-firewall.git
+git clone https://github.com/noxrepo/pox.git
+cd pox/
+cp -rfpv ../sdn-pox-firewall/l4.fw.rules.config ./
+cp -rfpv ../sdn-pox-firewall/stateful_firewall_debug.py ./
+./pox.py stateful_firewall_debug --config_l4=./l4.fw.rules.config
+```
+
 # Tips
 ## How to kill a process
 ```
