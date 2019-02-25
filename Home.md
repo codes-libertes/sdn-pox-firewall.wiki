@@ -309,6 +309,19 @@ ovs-ofctl dump-flows br0
 # 6.0 POX Without mininet
 ```
 su
+ovs-ctl --system-id=1 start
+ovs-ctl --system-id=1 restart
+ovs-vsctl add-br br0
+ovs-vsctl add-port br0 eth0
+ovs-ofctl dump-flows br0
+ovs-ofctl dump-ports br0
+ip addr flush dev eth0
+ip addr add 192.168.20.2/24 dev br0
+ip link set br0 up
+
+
+```
+```
 apt-get install git
 apt-get install -y python-netaddr
 git clone https://github.com/codes-libertes/sdn-pox-firewall.git
@@ -318,7 +331,6 @@ cp -rfpv ../sdn-pox-firewall/l4.fw.rules.config ./
 cp -rfpv ../sdn-pox-firewall/stateful_firewall_debug.py ./
 ./pox.py stateful_firewall_debug --config_l4=./l4.fw.rules.config
 ```
-
 # Tips
 ## How to kill a process
 ```
