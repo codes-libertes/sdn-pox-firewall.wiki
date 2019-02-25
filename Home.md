@@ -312,12 +312,13 @@ su
 ovs-ctl --system-id=1 start
 ovs-ctl --system-id=1 restart
 ovs-vsctl add-br br0
+ovs-vsctl set-controller br0 tcp:127.0.0.1:6633
 ovs-vsctl add-port br0 eth0
 ovs-ofctl dump-flows br0
 ovs-ofctl dump-ports br0
-ip addr flush dev eth0
-ip addr add 192.168.20.2/24 dev br0
-ip link set br0 up
+#ip addr flush dev eth0
+#ip addr add 192.168.20.2/24 dev br0
+#ip link set br0 up
 
 
 ```
