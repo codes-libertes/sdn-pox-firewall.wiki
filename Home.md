@@ -332,6 +332,7 @@ cp -rfpv ../sdn-pox-firewall/l4.fw.rules.config ./
 cp -rfpv ../sdn-pox-firewall/stateful_firewall_debug.py ./
 ./pox.py stateful_firewall_debug --config_l4=./l4.fw.rules.config
 ```
+http://www.firewall.cx/cisco-technical-knowledgebase/cisco-routers/327-cisco-router-dynamic-nat.html
 # Tips
 ## How to kill a process
 ```
