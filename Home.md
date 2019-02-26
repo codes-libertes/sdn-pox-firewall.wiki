@@ -333,6 +333,15 @@ cp -rfpv ../sdn-pox-firewall/stateful_firewall_debug.py ./
 ./pox.py stateful_firewall_debug --config_l4=./l4.fw.rules.config
 ```
 http://www.firewall.cx/cisco-technical-knowledgebase/cisco-routers/327-cisco-router-dynamic-nat.html
+```
+Router#configure terminal
+Router(config)#interface fastEthernet 0/0
+Router(config-if)#ip address 192.168.1.1 255.255.255.0
+Router(config-if)#no shutdown
+Router(config)#interface fastEthernet 0/1
+Router(config-if)#ip address 172.22.0.1 255.255.255.0
+Router(config-if)#no shutdown
+```
 # Tips
 ## How to kill a process
 ```
