@@ -341,6 +341,13 @@ Router(config-if)#no shutdown
 Router(config)#interface fastEthernet 0/1
 Router(config-if)#ip address 172.22.0.1 255.255.255.0
 Router(config-if)#no shutdown
+Router(config-if)#exit
+Router(config)#router rip 
+Router(config-router)#version 2
+Router(config-router)#network 192.168.1.0
+Router(config-router)#network 192.168.10.0
+
+
 ```
 # Tips
 ## How to kill a process
