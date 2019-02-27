@@ -125,6 +125,9 @@ h2> arp -d 10.0.0.2
 ## 4.4 Test TCP SYN flood
 h1> nmap -sS 10.0.0.2
 
+## 4.5 Test TCP Connection test
+h1> nc -z 10.0.0.2 5002
+
 # 5. Open vSwitch
 ## 5.1 Download,install Open vSwitch (http://www.openvswitch.org)
 ```
